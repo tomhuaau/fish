@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Seafood List Bilingual - Voice Options</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; }
+table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
+button { padding: 5px 10px; cursor: pointer; }
+.controls { margin-bottom: 20px; }
+label { margin-right: 10px; }
+</style>
+<script>
+let voices = [];
+function loadVoices() {
+  voices = speechSynthesis.getVoices();
+  const select = document.getElementById('voiceSelect');
+  select.innerHTML = '';
+  voices.forEach((voice, i) => {
+    let option = document.createElement('option');
+    option.value = i;
+    option.textContent = voice.name + ' (' + voice.lang + ')';
+    select.appendChild(option);
+  });
+}
+
+function speak(text) {
+  let utterance = new SpeechSynthesisUtterance(text);
+  let voiceIndex = document.getElementById('voiceSelect').value;
+  if (voices[voiceIndex]) {
+    utterance.voice = voices[voiceIndex];
+  }
+  utterance.volume = document.getElementById('volume').value;
+  utterance.rate = document.getElementById('rate').value;
+  speechSynthesis.speak(utterance);
+}
+
+window.speechSynthesis.onvoiceschanged = loadVoices;
+</script>
+</head>
+<body>
+<h2>Seafood Product List (English + Chinese)</h2>
+
+<div class="controls">
+  <label for="voiceSelect">Voice:</label>
+  <select id="voiceSelect"></select><br><br>
+  <label for="volume">Volume:</label>
+  <input type="range" id="volume" min="0" max="1" step="0.1" value="1"><br><br>
+  <label for="rate">Speed:</label>
+  <input type="range" id="rate" min="0.5" max="2" step="0.1" value="0.8"> (default slower)<br>
+</div>
+
+<table>
+<tr><th>English</th><th>中文</th><th>Play</th></tr>
+<tr><td>Fresh Fish Head </td><td>新鲜鱼头</td><td><button onclick="speak('Fresh Fish Head ')">▶</button></td></tr>
+<tr><td>Fish Bone</td><td>鱼骨</td><td><button onclick="speak('Fish Bone')">▶</button></td></tr>
+<tr><td>Fish Roe</td><td>鱼籽</td><td><button onclick="speak('Fish Roe')">▶</button></td></tr>
+<tr><td>Fresh Salmon Belly</td><td>新鲜三文鱼肚</td><td><button onclick="speak('Fresh Salmon Belly')">▶</button></td></tr>
+<tr><td>Fresh Silver Whiting</td><td>新鲜小银鱼</td><td><button onclick="speak('Fresh Silver Whiting')">▶</button></td></tr>
+<tr><td>Fresh Salmon Wing</td><td>新鲜三文鱼翅</td><td><button onclick="speak('Fresh Salmon Wing')">▶</button></td></tr>
+<tr><td>Fresh Salmon Head (Cleaned)</td><td>新鲜三文鱼头（已清理）</td><td><button onclick="speak('Fresh Salmon Head (Cleaned)')">▶</button></td></tr>
+<tr><td>Fresh Salmon Bone</td><td>新鲜三文鱼骨</td><td><button onclick="speak('Fresh Salmon Bone')">▶</button></td></tr>
+<tr><td>Fresh Golden Bream</td><td>新鲜金鲷鱼</td><td><button onclick="speak('Fresh Golden Bream')">▶</button></td></tr>
+<tr><td>New Zealand Blue Cod</td><td>新西兰蓝鳕</td><td><button onclick="speak('New Zealand Blue Cod')">▶</button></td></tr>
+<tr><td>Baby Barramundi</td><td>小金目鲈</td><td><button onclick="speak('Baby Barramundi')">▶</button></td></tr>
+<tr><td>Tilapia (Thawed)</td><td>罗非鱼（解冻）</td><td><button onclick="speak('Tilapia (Thawed)')">▶</button></td></tr>
+<tr><td>Golden Pomfret (Thawed)</td><td>金鲳鱼（解冻）</td><td><button onclick="speak('Golden Pomfret (Thawed)')">▶</button></td></tr>
+<tr><td>Fresh NZ Snapper</td><td>新鲜新西兰鲷鱼</td><td><button onclick="speak('Fresh NZ Snapper')">▶</button></td></tr>
+<tr><td>Blue Swimmer Crab</td><td>蓝花蟹</td><td><button onclick="speak('Blue Swimmer Crab')">▶</button></td></tr>
+<tr><td>Loligo Squid (Thawed)</td><td>LOLIGO 鱿鱼（解冻）</td><td><button onclick="speak('Loligo Squid (Thawed)')">▶</button></td></tr>
+<tr><td>Southern Whole Calamari</td><td>南部整鱿鱼</td><td><button onclick="speak('Southern Whole Calamari')">▶</button></td></tr>
+<tr><td>Fresh Silver Whiting (Cleaned)</td><td>新鲜小银鱼（已清理）</td><td><button onclick="speak('Fresh Silver Whiting (Cleaned)')">▶</button></td></tr>
+<tr><td>Fresh Gummy<br>Flake Fillet</td><td>新鲜无须鲨鱼片</td><td><button onclick="speak('Fresh Gummy / Flake Fillet')">▶</button></td></tr>
+<tr><td>Fresh Gummy Tail</td><td>新鲜无须鲨鱼尾</td><td><button onclick="speak('Fresh Gummy Tail')">▶</button></td></tr>
+<tr><td>Fresh NZ Hake Fillet (Whiting)</td><td>新鲜新西兰无须鳕鱼片</td><td><button onclick="speak('Fresh NZ Hake Fillet (Whiting)')">▶</button></td></tr>
+<tr><td>Fresh Queensland Saltwater Barramundi Fillet</td><td>新鲜昆士兰海水金目鲈鱼片</td><td><button onclick="speak('Fresh Queensland Saltwater Barramundi Fillet')">▶</button></td></tr>
+<tr><td>Fresh Swordfish Fillet (Boneless & Skinless)</td><td>新鲜剑鱼片（无骨去皮）</td><td><button onclick="speak('Fresh Swordfish Fillet (Boneless & Skinless)')">▶</button></td></tr>
+<tr><td>Fresh Tuna (Sashimi Grade)</td><td>新鲜金枪鱼（刺身级）</td><td><button onclick="speak('Fresh Tuna (Sashimi Grade)')">▶</button></td></tr>
+<tr><td>Rockling Tail</td><td>石首鱼尾</td><td><button onclick="speak('Rockling Tail')">▶</button></td></tr>
+<tr><td>Fresh Rockling Steak</td><td>新鲜石首鱼排</td><td><button onclick="speak('Fresh Rockling Steak')">▶</button></td></tr>
+<tr><td>Tasmanian Atlantic Salmon Fillet (Sashimi Grade)</td><td>塔斯马尼亚大西洋三文鱼片（刺身级）</td><td><button onclick="speak('Tasmanian Atlantic Salmon Fillet (Sashimi Grade)')">▶</button></td></tr>
+<tr><td>Orange Roughy (Sea Perch) Fillet</td><td>皇带鱼片（深海石首鱼）</td><td><button onclick="speak('Orange Roughy (Sea Perch) Fillet')">▶</button></td></tr>
+<tr><td>Fresh King Dory Fillet</td><td>新鲜皇多利鱼片</td><td><button onclick="speak('Fresh King Dory Fillet')">▶</button></td></tr>
+<tr><td>Garfish Fillet</td><td>竹荚鱼片</td><td><button onclick="speak('Garfish Fillet')">▶</button></td></tr>
+<tr><td>Lakes Entrance Flathead Tail Fillet</td><td>湖口比目鱼尾片</td><td><button onclick="speak('Lakes Entrance Flathead Tail Fillet')">▶</button></td></tr>
+<tr><td>Queensland Saltwater Barramundi Cutlet</td><td>昆士兰海水金目鲈鱼段</td><td><button onclick="speak('Queensland Saltwater Barramundi Cutlet')">▶</button></td></tr>
+<tr><td>Tasmanian Atlantic Salmon Cutlet</td><td>塔斯马尼亚大西洋三文鱼段</td><td><button onclick="speak('Tasmanian Atlantic Salmon Cutlet')">▶</button></td></tr>
+<tr><td>Australia Wild Tiger Prawns</td><td>澳洲野生虎虾</td><td><button onclick="speak('Australia Wild Tiger Prawns')">▶</button></td></tr>
+<tr><td>South Australia Raw King Prawn (Thawed)</td><td>南澳生大虾（解冻）</td><td><button onclick="speak('South Australia Raw King Prawn (Thawed)')">▶</button></td></tr>
+<tr><td>Queensland Cooked King Prawn</td><td>昆士兰熟大虾</td><td><button onclick="speak('Queensland Cooked King Prawn')">▶</button></td></tr>
+<tr><td>Australia Black Mussel Net</td><td>澳洲黑青口（网装）</td><td><button onclick="speak('Australia Black Mussel Net')">▶</button></td></tr>
+<tr><td>Gourmet Marinara</td><td>海鲜杂锦（马里纳拉）</td><td><button onclick="speak('Gourmet Marinara')">▶</button></td></tr>
+<tr><td>Fresh Oyster</td><td>新鲜生蚝</td><td><button onclick="speak('Fresh Oyster')">▶</button></td></tr>
+<tr><td>Fresh Oyster 1/2 Dozen</td><td>新鲜生蚝 半打</td><td><button onclick="speak('Fresh Oyster 1/2 Dozen')">▶</button></td></tr>
+<tr><td>Fish Pier Prawn Meat</td><td>虾仁（Fish Pier）</td><td><button onclick="speak('Fish Pier Prawn Meat')">▶</button></td></tr>
+<tr><td>Prawn Cutlets XL (Thawed)</td><td>特大虾仁切片（解冻）</td><td><button onclick="speak('Prawn Cutlets XL (Thawed)')">▶</button></td></tr>
+<tr><td>Cooked Prawn Cutlets (Thawed)</td><td>熟虾仁切片（解冻）</td><td><button onclick="speak('Cooked Prawn Cutlets (Thawed)')">▶</button></td></tr>
+<tr><td>Japanese Roe Off Scallop (Thawed)</td><td>日本干贝柱（无黄，解冻）</td><td><button onclick="speak('Japanese Roe Off Scallop (Thawed)')">▶</button></td></tr>
+<tr><td>Australia Scallop Roe On</td><td>澳洲带黄扇贝</td><td><button onclick="speak('Australia Scallop Roe On')">▶</button></td></tr>
+<tr><td>Bagai</td><td>八角鱼（Bagai）</td><td><button onclick="speak('Bagai')">▶</button></td></tr>
+<tr><td>Baby Octopus (Thawed)</td><td>小章鱼（解冻）</td><td><button onclick="speak('Baby Octopus (Thawed)')">▶</button></td></tr>
+<tr><td>How are you?</td><td>你好吗？</td><td><button onclick="speak('How are you?')">▶</button></td></tr>
+<tr><td>What would you like?</td><td>您要买什么？</td><td><button onclick="speak('What would you like?')">▶</button></td></tr>
+<tr><td>Which one?</td><td>要哪个？</td><td><button onclick="speak('Which one?')">▶</button></td></tr>
+<tr><td>How many?</td><td>要几个（片）</td><td><button onclick="speak('How many?')">▶</button></td></tr>
+<tr><td>How much?</td><td>要多少（Grams 克 / Kilos 公斤）</td><td><button onclick="speak('How much?')">▶</button></td></tr>
+<tr><td>Anything else？</td><td>还需要什么别的吗？</td><td><button onclick="speak('Anything else？')">▶</button></td></tr>
+<tr><td>Thank you! Have a good day!</td><td>谢谢！祝你今天愉快！</td><td><button onclick="speak('Thank you! Have a good day!')">▶</button></td></tr>
+<tr><td>$25 & 75 Cents, please!</td><td>25元75分（请）</td><td><button onclick="speak('$25 & 75 Cents, please!')">▶</button></td></tr>
+</table>
+</body>
+</html>
